@@ -9,8 +9,19 @@ async function bootstrap() {
 
   app.useGlobalPipes(
     new ValidationPipe({
+      /**
+       * whitelist y forbidNonWhitelisted: Eliminan automaticamente todas todas las propiedades del cuerpo que no esten definidas en el DTO
+       */
       whitelist: true,
       forbidNonWhitelisted: true,
+      /**
+       * Se transforma el dto en el tipo de dato que estamos esperando, por que se usa en el controller asi findAll(@Query() queryParams: PaginationDto) pero PaginationDto tiene los datos como number, pero como vienen desde la url los recibe como string. 
+       * Entonces con este cambio los va a recibir como number
+       */
+      transform: true,
+      transformOptions: {
+        enableImplicitConversion: true
+      }
     })
   );
 
